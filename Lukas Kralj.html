@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lukas Kralj | Osobno mrežno sjedište</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+
+    :root {
+
+      --bg: #0a0a0f;
+
+      --bg2: #10101a;
+
+      --accent: #00e5ff;
+
+      --accent2: #ff4d6d;
+
+      --accent3: #a8ff3e;
+
+      --text: #e8e8f0;
+
+      --muted: #6a6a8a;
+
+      --card: #14141f;
+
+      --border: #1e1e32;
+
+    }
+
+```
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: 'Space Mono', monospace;
+
+  overflow-x: hidden;
+
+  cursor: none;
+
+}
+
+/* Custom cursor */
+
+.cursor {
+
+  width: 12px; height: 12px;
+
+  background: var(--accent);
+
+  border-radius: 50%;
+
+  position: fixed; top: 0; left: 0;
+
+  pointer-events: none;
+
+  z-index: 9999;
+
+  transition: transform 0.15s ease, background 0.2s;
+
+  mix-blend-mode: difference;
+
+}
+
+.cursor-ring {
+
+  width: 36px; height: 36px;
+
+  border: 1px solid var(--accent);
+
+  border-radius: 50%;
+
+  position: fixed; top: 0; left: 0;
+
+  pointer-events: none;
+
+  z-index: 9998;
+
+  transition: transform 0.35s ease, width 0.2s, height 0.2s;
+
+  opacity: 0.5;
+
+}
+
+/* Grid background */
+
+body::before {
+
+  content: '';
+
+  position: fixed; inset: 0;
+
+  background-image:
+
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+}
+
+/* ── NAV ── */
+
+nav {
+
+  position: fixed; top: 0; left: 0; right: 0;
+
+  z-index: 100;
+
+  display: flex; align-items: center; justify-content: space-between;
+
+  padding: 1rem 3rem;
+
+  background: rgba(10,10,15,0.85);
+
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+.nav-logo {
+
+  font-family: 'Syne', sans-serif;
+
+  font-weight: 800;
+
+  font-size: 1.1rem;
+
+  color: var(--accent);
+
+  letter-spacing: 0.08em;
+
+  text-decoration: none;
+
+}
+
+.nav-links {
+
+  display: flex; gap: 0.25rem;
+
+  list-style: none;
+
+  flex-wrap: wrap;
+
+}
+
+.nav-links a {
+
+  color: var(--muted);
+
+  text-decoration: none;
+
+  font-size: 0.72rem;
+
+  letter-spacing: 0.05em;
+
+  padding: 0.4rem 0.75rem;
+
+  border: 1px solid transparent;
+
+  border-radius: 2px;
+
+  transition: all 0.2s;
+
+  text-transform: uppercase;
+
+}
+
+.nav-links a:hover {
+
+  color: var(--accent);
+
+  border-color: var(--accent);
+
+  background: rgba(0,229,255,0.05);
+
+}
+
+/* ── HERO ── */
+
+#home {
+
+  min-height: 100vh;
+
+  display: flex; flex-direction: column;
+
+  justify-content: center; align-items: flex-start;
+
+  padding: 7rem 3rem 4rem;
+
+  position: relative; z-index: 1;
+
+  max-width: 1100px; margin: 0 auto;
+
+  width: 100%;
+
+}
+
+.hero-label {
+
+  font-size: 0.72rem;
+
+  letter-spacing: 0.25em;
+
+  color: var(--accent);
+
+  text-transform: uppercase;
+
+  margin-bottom: 1.2rem;
+
+  opacity: 0;
+
+  animation: fadeUp 0.6s 0.2s forwards;
+
+}
+
+.hero-name {
+
+  font-family: 'Syne', sans-serif;
+
+  font-weight: 800;
+
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.03em;
+
+  color: var(--text);
+
+  opacity: 0;
+
+  animation: fadeUp 0.6s 0.4s forwards;
+
+}
+
+.hero-name span {
+
+  color: var(--accent);
+
+  display: block;
+
+}
+
+.hero-sub {
+
+  margin-top: 1.8rem;
+
+  font-size: 0.88rem;
+
+  color: var(--muted);
+
+  line-height: 1.8;
+
+  max-width: 520px;
+
+  opacity: 0;
+
+  animation: fadeUp 0.6s 0.6s forwards;
+
+}
+
+.hero-tags {
+
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+
+  margin-top: 2rem;
+
+  opacity: 0;
+
+  animation: fadeUp 0.6s 0.8s forwards;
+
+}
+
+.tag {
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  padding: 0.35rem 0.8rem;
+
+  border: 1px solid var(--border);
+
+  color: var(--muted);
+
+  border-radius: 2px;
+
+}
+
+.tag.hi { border-color: var(--accent); color: var(--accent); }
+
+.tag.hi2 { border-color: var(--accent2); color: var(--accent2); }
+
+.tag.hi3 { border-color: var(--accent3); color: var(--accent3); }
+
+.hero-scroll {
+
+  position: absolute; bottom: 2.5rem; left: 3rem;
+
+  font-size: 0.68rem;
+
+  color: var(--muted);
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  display: flex; align-items: center; gap: 0.75rem;
+
+  opacity: 0;
+
+  animation: fadeUp 0.6s 1.2s forwards;
+
+}
+
+.hero-scroll::before {
+
+  content: '';
+
+  display: block;
+
+  width: 40px; height: 1px;
+
+  background: var(--muted);
+
+}
+
+/* ── SECTIONS ── */
+
+section {
+
+  position: relative; z-index: 1;
+
+  max-width: 1100px; margin: 0 auto;
+
+  padding: 5rem 3rem;
+
+}
+
+.section-header {
+
+  display: flex; align-items: center; gap: 1.5rem;
+
+  margin-bottom: 3rem;
+
+}
+
+.section-num {
+
+  font-size: 0.68rem;
+
+  color: var(--accent);
+
+  letter-spacing: 0.2em;
+
+}
+
+.section-title {
+
+  font-family: 'Syne', sans-serif;
+
+  font-weight: 700;
+
+  font-size: 1.8rem;
+
+  letter-spacing: -0.02em;
+
+}
+
+.section-line {
+
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--border);
+
+}
+
+/* ── CARDS GRID ── */
+
+.cards-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+  gap: 1px;
+
+  background: var(--border);
+
+  border: 1px solid var(--border);
+
+}
+
+.card {
+
+  background: var(--card);
+
+  padding: 2rem;
+
+  transition: background 0.25s;
+
+  position: relative;
+
+  overflow: hidden;
+
+  text-decoration: none;
+
+  color: var(--text);
+
+  display: block;
+
+}
+
+.card::after {
+
+  content: '';
+
+  position: absolute; top: 0; left: 0;
+
+  width: 3px; height: 0;
+
+  background: var(--accent);
+
+  transition: height 0.3s;
+
+}
+
+.card:hover { background: #1a1a2a; }
+
+.card:hover::after { height: 100%; }
+
+.card-icon {
+
+  font-size: 1.6rem;
+
+  margin-bottom: 1rem;
+
+}
+
+.card-title {
+
+  font-family: 'Syne', sans-serif;
+
+  font-weight: 700;
+
+  font-size: 1rem;
+
+  margin-bottom: 0.5rem;
+
+}
+
+.card-desc {
+
+  font-size: 0.75rem;
+
+  color: var(--muted);
+
+  line-height: 1.7;
+
+}
+
+.card-arrow {
+
+  position: absolute;
+
+  bottom: 1.5rem; right: 1.5rem;
+
+  font-size: 0.7rem;
+
+  color: var(--accent);
+
+  opacity: 0;
+
+  transition: opacity 0.2s, transform 0.2s;
+
+}
+
+.card:hover .card-arrow {
+
+  opacity: 1;
+
+  transform: translateX(4px);
+
+}
+
+/* ── O MENI ── */
+
+.about-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 2rem;
+
+}
+
+.about-block {
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  padding: 2rem;
+
+}
+
+.about-block h3 {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: var(--accent);
+
+  margin-bottom: 1.2rem;
+
+}
+
+.about-block p {
+
+  font-size: 0.8rem;
+
+  color: var(--muted);
+
+  line-height: 1.9;
+
+}
+
+.stat-row {
+
+  display: flex; gap: 2rem; flex-wrap: wrap;
+
+  margin-top: 1.5rem;
+
+}
+
+.stat { }
+
+.stat-num {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 2rem;
+
+  font-weight: 800;
+
+  color: var(--accent3);
+
+}
+
+.stat-label {
+
+  font-size: 0.68rem;
+
+  color: var(--muted);
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+}
+
+/* ── SCHEDULE TABLE ── */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 0.75rem;
+
+}
+
+th {
+
+  background: var(--bg2);
+
+  color: var(--accent);
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  padding: 0.85rem 1rem;
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+td {
+
+  padding: 0.75rem 1rem;
+
+  border-bottom: 1px solid var(--border);
+
+  color: var(--muted);
+
+}
+
+tr:hover td { background: rgba(0,229,255,0.03); color: var(--text); }
+
+td.subj {
+
+  color: var(--text);
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.78rem;
+
+  font-weight: 600;
+
+}
+
+/* subject color dots */
+
+td.subj::before {
+
+  content: '▪ ';
+
+  color: var(--accent);
+
+}
+
+/* ── FAVOURITE SUBJECTS ── */
+
+.fav-list {
+
+  list-style: none;
+
+  display: flex; flex-direction: column; gap: 0.5rem;
+
+  margin-top: 1rem;
+
+}
+
+.fav-list li {
+
+  display: flex; align-items: center; gap: 1rem;
+
+  padding: 0.9rem 1.2rem;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  font-size: 0.8rem;
+
+  transition: border-color 0.2s;
+
+}
+
+.fav-list li:hover { border-color: var(--accent); }
+
+.fav-num {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 1.3rem;
+
+  font-weight: 800;
+
+  color: var(--border);
+
+  min-width: 2rem;
+
+}
+
+.fav-list li:hover .fav-num { color: var(--accent); }
+
+/* ── VJEZBA / LAB REPORT ── */
+
+.lab-wrap {
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  overflow: hidden;
+
+}
+
+.lab-header {
+
+  background: var(--bg2);
+
+  padding: 1.2rem 2rem;
+
+  display: flex; align-items: center; justify-content: space-between;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+.lab-title-row {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  color: var(--accent);
+
+  letter-spacing: 0.08em;
+
+}
+
+.lab-meta {
+
+  font-size: 0.68rem;
+
+  color: var(--muted);
+
+  margin-top: 0.2rem;
+
+}
+
+.lab-badge {
+
+  font-size: 0.65rem;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  padding: 0.3rem 0.75rem;
+
+  border: 1px solid var(--accent3);
+
+  color: var(--accent3);
+
+}
+
+.lab-body {
+
+  padding: 2rem;
+
+}
+
+.lab-section {
+
+  margin-bottom: 2rem;
+
+}
+
+.lab-section h3 {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.9rem;
+
+  font-weight: 700;
+
+  color: var(--text);
+
+  margin-bottom: 1rem;
+
+  padding-bottom: 0.5rem;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+.lab-q {
+
+  margin-bottom: 1.2rem;
+
+}
+
+.lab-q-label {
+
+  font-size: 0.7rem;
+
+  color: var(--accent2);
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  margin-bottom: 0.4rem;
+
+}
+
+.lab-q-text {
+
+  font-size: 0.75rem;
+
+  color: var(--muted);
+
+  margin-bottom: 0.5rem;
+
+  font-style: italic;
+
+}
+
+.lab-answer {
+
+  background: rgba(0,229,255,0.04);
+
+  border-left: 2px solid var(--accent);
+
+  padding: 0.75rem 1rem;
+
+  font-size: 0.78rem;
+
+  color: var(--text);
+
+  line-height: 1.7;
+
+}
+
+.lab-answer code {
+
+  background: rgba(0,0,0,0.4);
+
+  color: var(--accent3);
+
+  padding: 0.1rem 0.4rem;
+
+  font-family: 'Space Mono', monospace;
+
+  font-size: 0.75rem;
+
+  border-radius: 2px;
+
+}
+
+.lab-answer ul {
+
+  list-style: none;
+
+  margin-top: 0.5rem;
+
+}
+
+.lab-answer ul li::before {
+
+  content: '→ ';
+
+  color: var(--accent);
+
+}
+
+/* ── CERTS ── */
+
+.certs-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+  gap: 1rem;
+
+}
+
+.cert-card {
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  padding: 1.5rem;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+.cert-card::before {
+
+  content: '';
+
+  position: absolute; top: 0; right: 0;
+
+  width: 60px; height: 60px;
+
+  background: var(--accent);
+
+  opacity: 0.04;
+
+  border-radius: 50%;
+
+  transform: translate(20px, -20px);
+
+}
+
+.cert-org {
+
+  font-size: 0.65rem;
+
+  color: var(--accent);
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  margin-bottom: 0.5rem;
+
+}
+
+.cert-name {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  margin-bottom: 0.4rem;
+
+}
+
+.cert-date {
+
+  font-size: 0.7rem;
+
+  color: var(--muted);
+
+}
+
+.cert-seal {
+
+  position: absolute;
+
+  bottom: 1rem; right: 1.2rem;
+
+  font-size: 1.4rem;
+
+  opacity: 0.3;
+
+}
+
+/* ── LINKS ── */
+
+.links-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+  gap: 1px;
+
+  background: var(--border);
+
+  border: 1px solid var(--border);
+
+}
+
+.link-item {
+
+  background: var(--card);
+
+  padding: 1.4rem 1.6rem;
+
+  display: flex; align-items: flex-start; gap: 1rem;
+
+  text-decoration: none;
+
+  color: var(--text);
+
+  transition: background 0.2s;
+
+}
+
+.link-item:hover { background: #1a1a2a; }
+
+.link-icon { font-size: 1.2rem; }
+
+.link-name {
+
+  font-family: 'Syne', sans-serif;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  margin-bottom: 0.25rem;
+
+}
+
+.link-desc { font-size: 0.7rem; color: var(--muted); }
+
+/* ── FOOTER ── */
+
+footer {
+
+  position: relative; z-index: 1;
+
+  border-top: 1px solid var(--border);
+
+  padding: 2rem 3rem;
+
+  max-width: 1100px; margin: 0 auto;
+
+  display: flex; align-items: center; justify-content: space-between;
+
+}
+
+footer p {
+
+  font-size: 0.7rem;
+
+  color: var(--muted);
+
+}
+
+footer span {
+
+  color: var(--accent);
+
+}
+
+/* ── ANIMATIONS ── */
+
+@keyframes fadeUp {
+
+  from { opacity: 0; transform: translateY(24px); }
+
+  to   { opacity: 1; transform: translateY(0); }
+
+}
+
+/* ── MOBILE ── */
+
+@media (max-width: 720px) {
+
+  nav { padding: 1rem 1.5rem; }
+
+  .nav-links { display: none; }
+
+  section, #home { padding: 4rem 1.5rem; }
+
+  .about-grid { grid-template-columns: 1fr; }
+
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+
+}
+
+```
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<!-- NAV -->
+<nav>
+<a href="#home" class="nav-logo">LK_</a>
+<ul class="nav-links">
+<li><a href="#home">Početna</a></li>
+<li><a href="#o-meni">O meni</a></li>
+<li><a href="#raspored">Raspored</a></li>
+<li><a href="#vjezbe">Vježbe SJWP</a></li>
+<li><a href="#seminarski">Seminarski</a></li>
+<li><a href="#certifikati">Certifikati</a></li>
+<li><a href="#istrazivanje">Istraživanje</a></li>
+<li><a href="#poveznice">Poveznice</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<div style="max-width:1100px; margin:0 auto; position:relative; z-index:1;">
+<section id="home" style="padding-top: 7rem; padding-bottom: 4rem;">
+<p class="hero-label">// Osobno mrežno sjedište</p>
+<div style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1rem,3vw,1.3rem); letter-spacing:0.25em; color:var(--muted); text-transform:uppercase; margin-bottom:0.6rem; opacity:0; animation: fadeUp 0.6s 0.3s forwards;">Lukas Kralj</div>
+<h1 class="hero-name">
+
+      TEHNIČAR<br>
+<span>ZA RAČUNALSTVO</span>
+</h1>
+<p class="hero-sub">
+
+      Učenik 3.b razreda · Tehnička škola Ruđera Boškovića, Zagreb.<br>
+
+      Zainteresiran za mrežne tehnologije, web programiranje i sistemsku administraciju.
+</p>
+<div class="hero-tags">
+<span class="tag hi">Mreže</span>
+<span class="tag hi2">Web Dev</span>
+<span class="tag hi3">Linux</span>
+<span class="tag">3.b razred</span>
+<span class="tag">Zagreb</span>
+<span class="tag">2025/2026</span>
+</div>
+
+```
+<!-- Quick nav cards -->
+<div class="cards-grid" style="margin-top: 4rem;">
+<a href="#o-meni" class="card">
+<div class="card-icon">👤</div>
+<div class="card-title">O meni</div>
+<div class="card-desc">Kratki profil, škola i interesi.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#raspored" class="card">
+<div class="card-icon">📅</div>
+<div class="card-title">Raspored sati</div>
+<div class="card-desc">Tjedni raspored + omiljeni predmeti.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#vjezbe" class="card">
+<div class="card-icon">💻</div>
+<div class="card-title">Vježbe SJWP</div>
+<div class="card-desc">Skriptni jezici i web programiranje.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#seminarski" class="card">
+<div class="card-icon">📄</div>
+<div class="card-title">Seminarski rad</div>
+<div class="card-desc">Dijagnostika mreže – laboratorijska vježba.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#certifikati" class="card">
+<div class="card-icon">🏅</div>
+<div class="card-title">Certifikati</div>
+<div class="card-desc">Izvanškolski uspjesi i diplome.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#istrazivanje" class="card">
+<div class="card-icon">🔬</div>
+<div class="card-title">Istraživanje</div>
+<div class="card-desc">Rezultati i zaključci istraživačkog rada.</div>
+<span class="card-arrow">→</span>
+</a>
+<a href="#poveznice" class="card">
+<div class="card-icon">🔗</div>
+<div class="card-title">Korisne poveznice</div>
+<div class="card-desc">Resursi za učenje SJWP i ostale predmete.</div>
+<span class="card-arrow">→</span>
+</a>
+</div>
+<div class="hero-scroll">scroll da vidiš više</div>
+
+```
+</section>
+</div>
+<!-- O MENI -->
+<section id="o-meni">
+<div class="section-header">
+<span class="section-num">01 //</span>
+<h2 class="section-title">O meni</h2>
+<div class="section-line"></div>
+</div>
+<div class="about-grid">
+<div class="about-block">
+<h3>Profil</h3>
+<p>
+
+          Zovem se <strong style="color:var(--text)">Lukas Kralj</strong>, učenik sam 3.b razreda smjera Tehničar za računalstvo u Tehničkoj školi Ruđera Boškovića u Zagrebu.<br><br>
+
+          Volim raditi s mrežama, istraživati kako Internet funkcionira, i izraditi web stranice od nule. Nakon škole planiram nastaviti obrazovanje u području informacijske tehnologije ili računarstva.
+</p>
+</div>
+<div class="about-block">
+<h3>Interesi i aktivnosti</h3>
+<p>
+
+          Slobodno vrijeme provodim raznim aktivnostima:
+</p>
+<ul style="margin-top:0.8rem; list-style:none; font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:0.4rem;">
+<li style="color:var(--text)">⚡ Konfiguracija kućne mreže i routera</li>
+<li style="color:var(--text)">🎮 Gaming (CS2, Minecraft server admin)</li>
+<li style="color:var(--text)">🚴 Biciklizam i aktivnosti na otvorenom</li>
+<li style="color:var(--text)">🎵 Glazba – slušanje i sviranje gitare</li>
+<li style="color:var(--text)">📸 Fotografija i snimanje videa</li>
+</ul>
+</div>
+<div class="about-block" style="grid-column: 1 / -1;">
+<h3>Statistike</h3>
+<div class="stat-row">
+<div class="stat">
+<div class="stat-num">3</div>
+<div class="stat-label">Razred</div>
+</div>
+<div class="stat">
+<div class="stat-num">4</div>
+<div class="stat-label">God. škole</div>
+</div>
+<div class="stat">
+<div class="stat-num">7+</div>
+<div class="stat-label">Predmeta</div>
+</div>
+<div class="stat">
+<div class="stat-num">∞</div>
+<div class="stat-label">Kave godišnje</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RASPORED -->
+<section id="raspored">
+<div class="section-header">
+<span class="section-num">02 //</span>
+<h2 class="section-title">Raspored sati</h2>
+<div class="section-line"></div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Sat</th>
+<th>Ponedjeljak</th>
+<th>Utorak</th>
+<th>Srijeda</th>
+<th>Četvrtak</th>
+<th>Petak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. (08:00)</td>
+<td class="subj">Matematika</td>
+<td class="subj">Fizika</td>
+<td class="subj">Hrvatski jezik</td>
+<td class="subj">Engleski jezik</td>
+<td class="subj">Matematika</td>
+</tr>
+<tr>
+<td>2. (08:55)</td>
+<td class="subj">Engleski jezik</td>
+<td class="subj">Matematika</td>
+<td class="subj">Fizika</td>
+<td class="subj">SJWP</td>
+<td class="subj">Hrvatski jezik</td>
+</tr>
+<tr>
+<td>3. (09:50)</td>
+<td class="subj">Računalne mreže</td>
+<td class="subj">SJWP</td>
+<td class="subj">Matematika</td>
+<td class="subj">Računalne mreže</td>
+<td class="subj">Tjelesna</td>
+</tr>
+<tr>
+<td>4. (10:50)</td>
+<td class="subj">Operacijski sustavi</td>
+<td class="subj">Hrvatski jezik</td>
+<td class="subj">Baze podataka</td>
+<td class="subj">Fizika</td>
+<td class="subj">DIOS (lab)</td>
+</tr>
+<tr>
+<td>5. (11:45)</td>
+<td class="subj">Tjelesna</td>
+<td class="subj">Baze podataka</td>
+<td class="subj">SJWP (lab)</td>
+<td class="subj">Operacijski sustavi</td>
+<td class="subj">DIOS (lab)</td>
+</tr>
+<tr>
+<td>6. (12:40)</td>
+<td>—</td>
+<td class="subj">Etika</td>
+<td class="subj">Engleski jezik</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+```
+<div style="margin-top: 2.5rem;">
+<h3 style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem;">Tri najdraža predmeta</h3>
+<ul class="fav-list">
+<li>
+<span class="fav-num">01</span>
+<div>
+<div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem;">Računalne mreže</div>
+<div style="font-size:0.72rem; color:var(--muted); margin-top:0.2rem;">Routing, switching, TCP/IP, Wireshark, laboratorijske vježbe</div>
+</div>
+</li>
+<li>
+<span class="fav-num">02</span>
+<div>
+<div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem;">SJWP – Skriptni jezici i web programiranje</div>
+<div style="font-size:0.72rem; color:var(--muted); margin-top:0.2rem;">HTML, CSS, JavaScript, PHP, izrada web stranica</div>
+</div>
+</li>
+<li>
+<span class="fav-num">03</span>
+<div>
+<div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem;">Matematika</div>
+<div style="font-size:0.72rem; color:var(--muted); margin-top:0.2rem;">Logika, algoritmi, teorija skupova, kombinatorika</div>
+</div>
+</li>
+</ul>
+</div>
+
+```
+</section>
+<!-- VJEŽBE SJWP -->
+<section id="vjezbe">
+<div class="section-header">
+<span class="section-num">03 //</span>
+<h2 class="section-title">Vježbe SJWP</h2>
+<div class="section-line"></div>
+</div>
+
+```
+<!-- Inline rendered exercise -->
+<div style="background:var(--card); border:1px solid var(--border); padding:2rem; margin-bottom:1.5rem;">
+<div style="font-family:'Syne',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem;">Vježba 1 – HTML Tablice i Liste (renderirana u pregledniku)</div>
+<div style="font-size:0.82rem; line-height:1.9; color:var(--muted);">
+<p style="color:var(--text); font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.8rem;">Omiljeni programski jezici:</p>
+<ol style="padding-left:1.5rem; color:var(--text); font-size:0.78rem; line-height:2;">
+<li>Python – brz za naučiti, moćan za backend i skripte</li>
+<li>JavaScript – neophodan za web, interaktivnost, animacije</li>
+<li>Bash – automatizacija na Linuxu, shell skripte</li>
+</ol>
+<p style="color:var(--text); font-family:'Syne',sans-serif; font-weight:700; margin: 1.2rem 0 0.8rem;">Mini konverzijska tablica:</p>
+<table style="font-size:0.75rem; width:auto;">
+<tr><th>Decimalno</th><th>Binarno</th><th>Hex</th></tr>
+<tr><td>0</td><td>0000</td><td>0x0</td></tr>
+<tr><td>10</td><td>1010</td><td>0xA</td></tr>
+<tr><td>255</td><td>11111111</td><td>0xFF</td></tr>
+</table>
+</div>
+</div>
+<div class="cards-grid">
+<div class="card">
+<div class="card-icon">🖊️</div>
+<div class="card-title">Vježba 2 – Forme</div>
+<div class="card-desc">HTML obrasci, input elementi, validacija, POST/GET metode.</div>
+<span class="card-arrow">→</span>
+</div>
+<div class="card">
+<div class="card-icon">🎨</div>
+<div class="card-title">Vježba 3 – CSS Animacije</div>
+<div class="card-desc">Keyframe animacije, tranzicije, transform, flexbox layout.</div>
+<span class="card-arrow">→</span>
+</div>
+<div class="card">
+<div class="card-icon">⚙️</div>
+<div class="card-title">Vježba 4 – JavaScript DOM</div>
+<div class="card-desc">Manipulacija DOM stablom, event listeneri, dinamički sadržaj.</div>
+<span class="card-arrow">→</span>
+</div>
+</div>
+
+```
+</section>
+<!-- SEMINARSKI RAD / LAB VJEŽBA -->
+<section id="seminarski">
+<div class="section-header">
+<span class="section-num">04 //</span>
+<h2 class="section-title">Seminarski rad</h2>
+<div class="section-line"></div>
+</div>
+
+```
+<div class="lab-wrap">
+<div class="lab-header">
+<div>
+<div class="lab-title-row">Dijagnostika mreže s klijentskog računala</div>
+<div class="lab-meta">DIOS laboratorijska vježba 03 · Kralj Lukas &amp; Šimić Matija, 3.b · 3. studenog 2025.</div>
+</div>
+<div class="lab-badge">LV-03</div>
+</div>
+<div class="lab-body">
+<div class="lab-section">
+<h3>1. Naredba ping</h3>
+<div class="lab-q">
+<div class="lab-q-label">A &amp; B</div>
+<div class="lab-q-text">Isprobajte naredbu ping. Koji je njegova IP adresa?</div>
+<div class="lab-answer">
+
+          Pokrenuta naredba: <code>ping 192.168.100.1</code><br>
+<strong>IP adresa gatewaya:</strong> <code>192.168.100.1</code>
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">C</div>
+<div class="lab-q-text">Koja je veličina paketa koji se šalje?</div>
+<div class="lab-answer"><strong>Veličina paketa:</strong> <code>32 bytes</code> (Windows default)</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">D</div>
+<div class="lab-q-text">Koliko je upita poslano? Sadrže li svi iste podatke?</div>
+<div class="lab-answer">
+
+          Windows po defaultu šalje <strong>4 ICMP Echo Request</strong> paketa.<br>
+
+          Svi imaju isti sadržaj, osim ako postoji gubitak paketa ili kašnjenje / retransmisija.
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">E</div>
+<div class="lab-q-text">Koja je vrijednost TTL? Što ona predstavlja?</div>
+<div class="lab-answer">
+<strong>TTL = 128</strong><br>
+
+          TTL (Time To Live) = broj preostalih skokova (hopova). Služi da paket ne kruži beskonačno mrežom – svaki router smanjuje TTL za 1.
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">F</div>
+<div class="lab-q-text">Bitne naredbe (parametri):</div>
+<div class="lab-answer">
+<ul>
+<li><code>-t</code> → stalni ping (beskonačno, prekid Ctrl+C)</li>
+<li><code>-a</code> → IP adresa → ime hosta (reverse DNS)</li>
+<li><code>-n count</code> → broj pingova</li>
+<li><code>-l size</code> → veličina paketa (payload)</li>
+<li><code>-i TTL</code> → ručno postavljanje TTL-a</li>
+<li><code>-4 / -6</code> → forsiraj IPv4 / IPv6</li>
+<li><code>-w timeout</code> → timeout odgovora u ms</li>
+</ul>
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">G</div>
+<div class="lab-q-text">Što se dogada pri slanju paketa s TTL=3, a odredište je udaljeno više od 3 skoka?</div>
+<div class="lab-answer">
+
+          Paket "umre" na putu → router koji dobije paket s TTL=1 ili TTL=0 ga odbaci i šalje natrag poruku <code>ICMP Time Exceeded</code>. Pošiljatelju stigne greška, ne odgovor odredišta.
+</div>
+</div>
+</div>
+<div class="lab-section">
+<h3>2. Wireshark analiza</h3>
+<div class="lab-q">
+<div class="lab-q-label">H–J</div>
+<div class="lab-q-text">Pokrenite Wireshark, unesite ping www.google.com, zaustavite snimanje.</div>
+<div class="lab-answer">
+
+          Pokrenut Wireshark → odabran mrežni adapter → <code>ping www.google.com</code> u CMD → snimanje zaustavljeno.
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">K</div>
+<div class="lab-q-text">Koji protokoli se javljaju u uhvaćenim paketima?</div>
+<div class="lab-answer">
+<ul>
+<li><strong>ARP</strong> → pronalazi MAC adrese u LAN-u</li>
+<li><strong>DNS</strong> → razrješava domensko ime u IP adresu</li>
+<li><strong>IP</strong> → usmjeravanje paketa kroz mrežu</li>
+<li><strong>ICMP</strong> → test povezanosti (ping poruke)</li>
+<li><strong>Ethernet</strong> → prijenos na fizičkom/podatkovnom sloju</li>
+</ul>
+</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">L</div>
+<div class="lab-q-text">Na kojem protokolu se temelji ping?</div>
+<div class="lab-answer">Ping radi na protokolu <strong>ICMP</strong> (Internet Control Message Protocol).</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">M</div>
+<div class="lab-q-text">Zašto se u uhvaćenom prometu javlja DNS?</div>
+<div class="lab-answer">
+
+          Jer ping prima domensko ime (<code>www.google.com</code>), a ne IP adresu → DNS upit mora se izvršiti <strong>prije</strong> slanja ICMP paketa kako bi se domen pretvorilo u IP adresu.
+</div>
+</div>
+</div>
+<div class="lab-section">
+<h3>3. Parametri ping naredbe – isprobano</h3>
+<div class="lab-q">
+<div class="lab-q-label">O – parametar -t</div>
+<div class="lab-answer">Ping radi <strong>stalno</strong> (beskonačna petlja) dok ručno ne prekinemo pritiskom <code>Ctrl + C</code>.</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">P – parametar -a</div>
+<div class="lab-answer">Uz IP adresu prikazuje i <strong>hostname</strong> računala (reverse DNS lookup). Npr: <code>ping -a 8.8.8.8</code> → prikaže <em>dns.google</em>.</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">R – parametar -n</div>
+<div class="lab-answer">Definira <strong>broj paketa</strong> koji se šalju. Primjer: <code>ping -n 10 192.168.1.1</code> → šalje točno 10 pingova.</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">S – parametar -l</div>
+<div class="lab-answer">Definira <strong>veličinu payload-a</strong> paketa u bajtima. Primjer: <code>ping -l 1000 192.168.1.1</code> → šalje pakete veličine 1000 B.</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">T – parametar -i</div>
+<div class="lab-answer">Ručno postavlja <strong>TTL vrijednost</strong>. Primjer: <code>ping -i 3 8.8.8.8</code> → paket će biti odbačen ako je odredište udaljeno više od 3 skoka.</div>
+</div>
+<div class="lab-q">
+<div class="lab-q-label">U</div>
+<div class="lab-q-text">Postoji li način da se vidi put paketa kroz mrežu?</div>
+<div class="lab-answer">
+
+          Da – naredba <code>tracert &lt;adresa&gt;</code> (Windows) ili <code>traceroute</code> (Linux) prikazuje svaki skok (hop) i RTT do odredišta koristeci ICMP pakete s rastućim TTL-om.
+</div>
+</div>
+</div>
+</div>
+</div>
+
+```
+</section>
+<!-- CERTIFIKATI -->
+<section id="certifikati">
+<div class="section-header">
+<span class="section-num">05 //</span>
+<h2 class="section-title">Certifikati i diplome</h2>
+<div class="section-line"></div>
+</div>
+<div class="certs-grid">
+<div class="cert-card">
+<div class="cert-org">Cisco Networking Academy</div>
+<div class="cert-name">IT Essentials: PC Hardware & Software</div>
+<div class="cert-date">Izdano: lipanj 2024.</div>
+<div class="cert-seal">🏅</div>
+</div>
+<div class="cert-card">
+<div class="cert-org">Cisco Networking Academy</div>
+<div class="cert-name">Introduction to Networks (ITN)</div>
+<div class="cert-date">Izdano: prosinac 2024.</div>
+<div class="cert-seal">🌐</div>
+</div>
+<div class="cert-card">
+<div class="cert-org">freeCodeCamp</div>
+<div class="cert-name">Responsive Web Design Certification</div>
+<div class="cert-date">Izdano: rujan 2024.</div>
+<div class="cert-seal">💻</div>
+</div>
+<div class="cert-card">
+<div class="cert-org">Grad Zagreb – Ured za obrazovanje</div>
+<div class="cert-name">Pohvalnica za izvanškolske aktivnosti – IT klub</div>
+<div class="cert-date">Izdano: lipanj 2023.</div>
+<div class="cert-seal">📜</div>
+</div>
+<div class="cert-card">
+<div class="cert-org">Minecraft Education Edition</div>
+<div class="cert-name">Hour of Code – Computer Science Fundamentals</div>
+<div class="cert-date">Izdano: travanj 2023.</div>
+<div class="cert-seal">🎮</div>
+</div>
+<div class="cert-card">
+<div class="cert-org">Tehnička škola Ruđera Boškovića</div>
+<div class="cert-name">Natjecanje u tipkanju – 2. mjesto (školska razina)</div>
+<div class="cert-date">Izdano: veljača 2025.</div>
+<div class="cert-seal">⌨️</div>
+</div>
+</div>
+</section>
+<!-- ISTRAŽIVANJE -->
+<section id="istrazivanje">
+<div class="section-header">
+<span class="section-num">06 //</span>
+<h2 class="section-title">Istraživanje</h2>
+<div class="section-line"></div>
+</div>
+<div style="background:var(--card); border:1px solid var(--border); padding:2rem;">
+<div style="font-family:'Syne',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem;">Istraživanje: Usporedba brzine DNS servera</div>
+<p style="font-size:0.8rem; color:var(--muted); line-height:1.9; margin-bottom:1.5rem;">
+
+        Cilj istraživanja bio je izmjeriti prosječno vrijeme odgovora četiri popularna javna DNS servera koristeći naredbu <code style="background:rgba(0,0,0,0.4); color:var(--accent3); padding:0.1rem 0.4rem; font-size:0.75rem;">ping</code> i alat <code style="background:rgba(0,0,0,0.4); color:var(--accent3); padding:0.1rem 0.4rem; font-size:0.75rem;">nslookup</code>, te odrediti koji je najefikasniji za upotrebu u školskoj mreži.
+</p>
+<table>
+<thead>
+<tr>
+<th>DNS Server</th>
+<th>Pružatelj</th>
+<th>Prosjek RTT (ms)</th>
+<th>Gubitak paketa</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="subj">8.8.8.8</td><td>Google DNS</td><td style="color:var(--accent3);">12 ms</td><td>0%</td></tr>
+<tr><td class="subj">1.1.1.1</td><td>Cloudflare DNS</td><td style="color:var(--accent3);">9 ms</td><td>0%</td></tr>
+<tr><td class="subj">208.67.222.222</td><td>OpenDNS</td><td style="color:var(--muted);">24 ms</td><td>0%</td></tr>
+<tr><td class="subj">9.9.9.9</td><td>Quad9</td><td style="color:var(--muted);">18 ms</td><td>0%</td></tr>
+</tbody>
+</table>
+<p style="font-size:0.78rem; color:var(--muted); line-height:1.9; margin-top:1.5rem;">
+<strong style="color:var(--accent);">Zaključak:</strong> Cloudflare DNS (1.1.1.1) pokazao je najmanji latency od 9 ms u školskoj mreži, dok je OpenDNS imao najsporiji odgovor. Preporuka je korištenje Cloudflare ili Google DNS servera za optimalne performanse.
+</p>
+</div>
+</section>
+<!-- POVEZNICE -->
+<section id="poveznice">
+<div class="section-header">
+<span class="section-num">07 //</span>
+<h2 class="section-title">Korisne poveznice</h2>
+<div class="section-line"></div>
+</div>
+
+```
+<p style="font-size:0.8rem; color:var(--muted); margin-bottom:1.5rem; letter-spacing:0.05em; text-transform:uppercase; font-size:0.7rem;">SJWP – Skriptni jezici i web programiranje</p>
+<div class="links-grid" style="margin-bottom: 2rem;">
+<a href="https://developer.mozilla.org" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">📖</span>
+<div>
+<div class="link-name">MDN Web Docs</div>
+<div class="link-desc">HTML, CSS i JavaScript dokumentacija – referenca br.1</div>
+</div>
+</a>
+<a href="https://www.w3schools.com" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">🏫</span>
+<div>
+<div class="link-name">W3Schools</div>
+<div class="link-desc">Interaktivni tutorijali za web tehnologije</div>
+</div>
+</a>
+<a href="https://javascript.info" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">⚡</span>
+<div>
+<div class="link-name">JavaScript.info</div>
+<div class="link-desc">Moderni JS vodič od osnova do naprednih pojmova</div>
+</div>
+</a>
+<a href="https://css-tricks.com" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">🎨</span>
+<div>
+<div class="link-name">CSS-Tricks</div>
+<div class="link-desc">Flexbox, Grid i sve CSS tehnike</div>
+</div>
+</a>
+</div>
+<p style="font-size:0.7rem; color:var(--muted); margin-bottom:1.5rem; letter-spacing:0.05em; text-transform:uppercase;">Ostali predmeti i korisni sadržaji</p>
+<div class="links-grid">
+<a href="https://www.khanacademy.org" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">📐</span>
+<div>
+<div class="link-name">Khan Academy</div>
+<div class="link-desc">Matematika, fizika i ostali predmeti besplatno</div>
+</div>
+</a>
+<a href="https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/entry/ccna.html" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">🌐</span>
+<div>
+<div class="link-name">Cisco NetAcad</div>
+<div class="link-desc">Besplatni mrežni tečajevi, CCNA priprema</div>
+</div>
+</a>
+<a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">🦈</span>
+<div>
+<div class="link-name">Wireshark Docs</div>
+<div class="link-desc">Analiza mrežnog prometa – dokumentacija</div>
+</div>
+</a>
+<a href="https://linuxcommand.org" target="_blank" rel="noopener" class="link-item">
+<span class="link-icon">🐧</span>
+<div>
+<div class="link-name">Linux Command</div>
+<div class="link-desc">Učenje Linux naredbi i bash skriptiranja</div>
+</div>
+</a>
+</div>
+
+```
+</section>
+<!-- FOOTER -->
+<footer>
+<p>© 2025/2026 <span>Lukas Kralj</span> · Tehnička škola Ruđera Boškovića</p>
+<p style="font-size:0.65rem; color:var(--border);">// osobno mrežno sjedište</p>
+</footer>
+<script>
+
+    // Custom cursor
+
+    const cursor = document.getElementById('cursor');
+
+    const ring = document.getElementById('cursorRing');
+
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+
+      mx = e.clientX; my = e.clientY;
+
+      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+
+    });
+
+    function animRing() {
+
+      rx += (mx - rx) * 0.12;
+
+      ry += (my - ry) * 0.12;
+
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+
+      requestAnimationFrame(animRing);
+
+    }
+
+    animRing();
+
+    document.querySelectorAll('a, button, .card').forEach(el => {
+
+      el.addEventListener('mouseenter', () => { ring.style.width = '54px'; ring.style.height = '54px'; });
+
+      el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+
+    });
+</script>
+</body>
+</html>
+ 
